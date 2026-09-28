@@ -1,0 +1,33 @@
+<div class="container mt-4">
+  <div class="card shadow-sm">
+    <div class="card-header bg-dark text-white">
+      <h5 class="mb-0">Bills</h5>
+    </div>
+    <div class="card-body">
+      <div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
+      <table *ngIf="bills.length > 0" class="table table-striped table-hover mb-0">
+        <thead>
+          <tr>
+            <th>Bill ID</th>
+            <th>Billing Date</th>
+            <th>Customer ID</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let bill of bills">
+            <td>{{ bill.id }}</td>
+            <td>{{ bill.billingDate | date: 'medium' }}</td>
+            <td>{{ bill.customerId }}</td>
+            <td>
+              <a [routerLink]="['/bills', bill.id]" class="btn btn-sm btn-outline-primary">
+                View Details
+              </a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p *ngIf="!errorMessage && bills.length === 0" class="text-muted mb-0">No bills found.</p>
+    </div>
+  </div>
+</div>
